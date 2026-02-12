@@ -17,12 +17,20 @@
             background: #f5f6fa;
         }
 
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;  /* ✅ prevents bottom overlap */
+        }
+
         .login-card {
-            max-width: 420px;
-            margin: 60px auto;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 320px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
             background: #fff;
         }
     </style>
@@ -30,52 +38,51 @@
 
 <body>
 
-    <div class="container">
+    <div class="login-wrapper">
+
         <div class="login-card">
 
-            <h3 class="text-center mb-4">Login</h3>
+            <h4 class="text-center mb-4">Login</h4>
 
-            <!-- Display error message -->
             <c:if test="${not empty error}">
                 <div class="alert alert-danger">${error}</div>
             </c:if>
 
             <form action="loginUser" method="post">
 
-                <!-- Email -->
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" name="email" id="email" class="form-control" 
-                           placeholder="Enter your email" required>
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email"
+                           class="form-control form-control-sm"
+                           required>
                 </div>
 
-                <!-- Password -->
                 <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" name="password" id="password" class="form-control" 
-                           placeholder="Enter your password" required>
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password"
+                           class="form-control form-control-sm"
+                           required>
                 </div>
 
-                <!-- Login Button -->
-                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <button type="submit" class="btn btn-primary btn-sm w-100">
+                    Login
+                </button>
 
-                <!-- Register Link -->
-                <p class="text-center mt-3">
-                    Don't have an account? 
-                    <a href="devloper">sign up</a>
+                <p class="text-center mt-3 mb-1 small">
+                    Don't have an account?
+                    <a href="devloper">Sign up</a>
                 </p>
 
-                <p class="text-center mt-3">	
-                    Forget Password? 
+                <p class="text-center small">
+                    Forget Password?
                     <a href="forgetpassword">Click Here</a>
                 </p>
 
             </form>
-        </div>
-    </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        </div>
+
+    </div>
 
 </body>
 </html>

@@ -7,7 +7,7 @@
     <a href="newproject">
         <i class="bi bi-box me-2"></i> New Project
     </a>
-     <a href="listCategory">
+     <a href="newmodule">
         <i class="bi bi-box me-2"></i> New Module
     </a>
     

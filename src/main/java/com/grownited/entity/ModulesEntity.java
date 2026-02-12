@@ -12,15 +12,15 @@ import jakarta.persistence.Table;
 @Table(name = "modules")
 public class ModulesEntity {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer moduleId;
-	private Integer projectId;
-	private String moduleName;
-	private String moduleDetail;
-	private Date moduleStart;
-	private Date moduleEnd;
-	private Boolean moduleStatus;  //IN_PROGRESS / DONE
+		@Id
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
+		private Integer moduleId;
+		private Integer projectId;
+		private String moduleName;
+		private String moduleDetail;
+		private Date moduleStart;
+		private Date moduleEnd;
+		private Boolean moduleStatus;  //IN_PROGRESS / DONE
 	public Integer getModuleId() {
 		return moduleId;
 	}

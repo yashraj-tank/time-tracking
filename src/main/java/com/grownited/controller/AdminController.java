@@ -19,7 +19,7 @@ import com.grownited.repository.ProjectsRepository;
 
 @Controller
 public class AdminController {
-
+	
 
 	@GetMapping(value =  {"admin-dashboard","/"})
 	public String adminDashboard() {
@@ -59,10 +59,9 @@ public class AdminController {
 		
 	}
 		
+	
     //devloperlist
  	
-	
-	
 	@GetMapping("listDevloper")
 	public String listCategory(Model model) {
 		 
@@ -72,7 +71,14 @@ public class AdminController {
 		return "ListDevloper";
 	}
 	
-	
+	@GetMapping("deleteDeveloper")
+	public String deleteDeveloper(@RequestParam("id") Integer id) {
+
+	    devloperRepository.deleteById(id);
+
+	    return "redirect:/listDevloper";
+	}
+
 	
 }
 
